@@ -1,0 +1,56 @@
+{
+  "backend": "gemini",
+  "routing": "automatic",
+  "primary_provider": "gemini",
+  "providers": {
+    "gemini": {
+      "api_key_env": "GEMINI_API_KEY",
+      "vision_model": "gemini-3.5-flash-lite",
+      "text_model": "gemini-3.5-flash-lite",
+      "fast_model": "gemini-3.5-flash-lite",
+      "tool_model": "gemini-3.5-flash-lite",
+      "memory_model": "gemini-3.5-flash-lite",
+      "planning_model": "gemini-3.5-flash-lite",
+      "code_model": "gemini-3.5-flash-lite",
+      "reasoning_model": "gemini-3.5-flash-lite",
+      "live_model": "gemini-3.8-live",
+      "max_retries": 1,
+      "retry_backoff_s": [1],
+      "timeout_s": 20
+    }
+  },
+  "provider_circuit_breaker": true,
+  "specialist_workflows": true,
+  "max_text_context_bytes": 96000,
+  "max_response_tokens": 4096,
+  "automatic_fallback": false,
+  "share_history_with_cloud": false,
+  "free_tier_only": true,
+  "cloud_limits": {
+    "requests_per_day": 0,
+    "requests_per_task": 40
+  },
+  "stream_text": true,
+  "verified_free_models": ["gemini-3.5-flash-lite"],
+  "allow_cloud_vision": true,
+  "privacy": {
+    "redact_sensitive_before_cloud": true,
+    "never_send_passwords": true,
+    "never_send_api_keys": true,
+    "never_send_private_screenshots": true,
+    "approved_cloud_content_categories": [
+      "general_conversation",
+      "tool_selection",
+      "tool_argument_generation",
+      "intent_routing"
+    ],
+    "forbidden_cloud_content_categories": [
+      "passwords",
+      "api_keys",
+      "confidential_files",
+      "private_images",
+      "personal_identifiers"
+    ]
+  },
+  "fallback_providers": []
+}
